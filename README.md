@@ -188,9 +188,12 @@ DualStream-NFR/
 │   ├── 06_Kim_TextCNN_2014/
 │   └── 07_Almohammady_ReDistill_2026_Electronics/
 ├── src/
-│   ├── train_dual_stream.py                # PyTorch implementation of DualStream-NFR
+│   ├── dual_stream_v2.py                   # Upgraded v2: Token Cross-Attn, Vector ACG, LoRA, SupCon, Link Verification
+│   ├── train_dual_stream.py                # Original PyTorch implementation of DualStream-NFR
 │   ├── side_by_side_single_vs_dual.py      # Direct ablation comparison script
 │   └── run_benchmarks.py                   # Multi-model evaluation harness
+├── notebooks/
+│   └── DualStream_NFR_LLM_and_V2_Benchmark.ipynb # T4 GPU notebook: DualStream v2, MPNet & Qwen2.5-7B (0/4-shot/QLoRA)
 ├── scripts/
 │   └── generate_figures.py                 # Generates Figures 3, 4, 5, 6
 └── results/                                # Verifiable JSON and CSV evaluation artifacts
