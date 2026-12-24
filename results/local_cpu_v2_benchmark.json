@@ -1,0 +1,355 @@
+{
+  "zero_leakage_p1_p10_to_p11_p15": [
+    {
+      "model": "Linear SVM (TF-IDF, Isolated NFR)",
+      "accuracy": 75.0,
+      "macro_f1": 76.98,
+      "weighted_f1": 75.07,
+      "per_class_f1": {
+        "PE": 70.59,
+        "SE": 72.73,
+        "A": 90.91,
+        "US": 73.68
+      },
+      "latency_ms": 0.02,
+      "mcnemar_p_vs_v2": 0.7728
+    },
+    {
+      "model": "Linear SVM (TF-IDF, Naive FR+NFR)",
+      "accuracy": 68.18,
+      "macro_f1": 70.17,
+      "weighted_f1": 67.67,
+      "per_class_f1": {
+        "PE": 66.67,
+        "SE": 64.0,
+        "A": 85.71,
+        "US": 64.29
+      },
+      "latency_ms": 0.003,
+      "mcnemar_p_vs_v2": 1.0
+    },
+    {
+      "model": "DeBERTa-v3-base (Isolated NFR)",
+      "accuracy": 63.64,
+      "macro_f1": 64.59,
+      "weighted_f1": 63.81,
+      "per_class_f1": {
+        "PE": 58.06,
+        "SE": 44.44,
+        "A": 80.0,
+        "US": 75.86
+      },
+      "latency_ms": 0.054,
+      "mcnemar_p_vs_v2": 0.6464
+    },
+    {
+      "model": "DeBERTa-v3-base (Naive FR+NFR)",
+      "accuracy": 54.55,
+      "macro_f1": 51.29,
+      "weighted_f1": 53.95,
+      "per_class_f1": {
+        "PE": 40.0,
+        "SE": 56.0,
+        "A": 44.44,
+        "US": 64.71
+      },
+      "latency_ms": 0.012,
+      "mcnemar_p_vs_v2": 0.1904
+    },
+    {
+      "model": "MPNet (Isolated NFR)",
+      "accuracy": 77.27,
+      "macro_f1": 79.65,
+      "weighted_f1": 78.36,
+      "per_class_f1": {
+        "PE": 68.97,
+        "SE": 81.82,
+        "A": 90.91,
+        "US": 76.92
+      },
+      "latency_ms": 0.01,
+      "mcnemar_p_vs_v2": 0.5465
+    },
+    {
+      "model": "MPNet (Naive FR+NFR)",
+      "accuracy": 77.27,
+      "macro_f1": 79.19,
+      "weighted_f1": 76.39,
+      "per_class_f1": {
+        "PE": 68.97,
+        "SE": 96.0,
+        "A": 90.91,
+        "US": 60.87
+      },
+      "latency_ms": 0.016,
+      "mcnemar_p_vs_v2": 0.4497
+    },
+    {
+      "model": "DualStream-NFR v2 (Full)",
+      "accuracy": 70.45,
+      "macro_f1": 69.38,
+      "weighted_f1": 71.3,
+      "per_class_f1": {
+        "PE": 56.0,
+        "SE": 88.0,
+        "A": 61.54,
+        "US": 72.0
+      },
+      "latency_ms": 0.635,
+      "mcnemar_p_vs_v2": null
+    }
+  ],
+  "ablations_zero_leakage": [
+    {
+      "variant": "v2 w/o Link Verification",
+      "accuracy": 72.73,
+      "macro_f1": 74.4,
+      "weighted_f1": 72.94,
+      "per_class_f1": {
+        "PE": 64.29,
+        "SE": 83.33,
+        "A": 83.33,
+        "US": 66.67
+      },
+      "link_auc": 49.43,
+      "latency_ms": 0.667
+    },
+    {
+      "variant": "v2 w/o Vector ACG",
+      "accuracy": 70.45,
+      "macro_f1": 72.46,
+      "weighted_f1": 71.45,
+      "per_class_f1": {
+        "PE": 53.85,
+        "SE": 78.26,
+        "A": 85.71,
+        "US": 72.0
+      },
+      "link_auc": 51.5,
+      "latency_ms": 0.717
+    },
+    {
+      "variant": "v2 w/o SupCon Loss",
+      "accuracy": 70.45,
+      "macro_f1": 72.76,
+      "weighted_f1": 68.38,
+      "per_class_f1": {
+        "PE": 64.52,
+        "SE": 88.0,
+        "A": 90.91,
+        "US": 47.62
+      },
+      "link_auc": 48.5,
+      "latency_ms": 0.723
+    },
+    {
+      "variant": "v2 w/o H-CLAF (last layer)",
+      "accuracy": 75.0,
+      "macro_f1": 77.53,
+      "weighted_f1": 75.45,
+      "per_class_f1": {
+        "PE": 66.67,
+        "SE": 83.33,
+        "A": 90.91,
+        "US": 69.23
+      },
+      "link_auc": 51.29,
+      "latency_ms": 0.441
+    }
+  ],
+  "link_verification_zero_leakage": {
+    "accuracy": 51.14,
+    "f1": 42.67,
+    "roc_auc": 49.79
+  },
+  "mean_gate_by_class": {
+    "PE": 0.3395,
+    "SE": 0.3317,
+    "A": 0.3266,
+    "US": 0.3301
+  },
+  "group_kfold_5_by_project": {
+    "mp_iso": {
+      "acc_mean": 85.66,
+      "acc_std": 11.06,
+      "macro_f1_mean": 86.0,
+      "macro_f1_std": 10.85,
+      "avail_f1_mean": 92.06
+    },
+    "mp_cat": {
+      "acc_mean": 81.84,
+      "acc_std": 9.31,
+      "macro_f1_mean": 82.52,
+      "macro_f1_std": 8.49,
+      "avail_f1_mean": 90.24
+    },
+    "deb_iso": {
+      "acc_mean": 77.2,
+      "acc_std": 7.39,
+      "macro_f1_mean": 76.82,
+      "macro_f1_std": 7.06,
+      "avail_f1_mean": 80.29
+    },
+    "v2_full": {
+      "acc_mean": 76.66,
+      "acc_std": 11.68,
+      "macro_f1_mean": 76.38,
+      "macro_f1_std": 11.32,
+      "avail_f1_mean": 79.85
+    },
+    "v2_link_auc_mean": 50.49,
+    "v2_link_auc_std": 2.97
+  },
+  "qualitative_traceability_examples": [
+    {
+      "true_class": "PE",
+      "pred_class": "PE",
+      "gate_mean": 0.3281,
+      "link_prob": 0.372,
+      "nfr": "The system shall be responsive. At the DePaul TeleServices Center  when a supervisor uses the system to view a callers schedule  the system response time must be no more than 2 sec",
+      "fr_context": "The System shall allow generation of Inventory Quantity Adjustment documents on demand.",
+      "top_fr_tokens": [
+        {
+          "token": "system",
+          "weight": 0.12
+        },
+        {
+          "token": "inventory",
+          "weight": 0.0722
+        },
+        {
+          "token": "generation",
+          "weight": 0.0647
+        },
+        {
+          "token": "quantity",
+          "weight": 0.0599
+        },
+        {
+          "token": "adjustment",
+          "weight": 0.0598
+        }
+      ]
+    },
+    {
+      "true_class": "SE",
+      "pred_class": "SE",
+      "gate_mean": 0.3385,
+      "link_prob": 0.4957,
+      "nfr": "The product shall ensure that only supervisors can advertise empty time slots.The product must ensure that supervisors are allowed to access advertise empty time slots.",
+      "fr_context": "Product formula ingredients shall allow defining substitutionary ingredients.",
+      "top_fr_tokens": [
+        {
+          "token": "substitution",
+          "weight": 0.1095
+        },
+        {
+          "token": "allow",
+          "weight": 0.0879
+        },
+        {
+          "token": "ingredients",
+          "weight": 0.0825
+        },
+        {
+          "token": "defining",
+          "weight": 0.0825
+        },
+        {
+          "token": "shall",
+          "weight": 0.0764
+        }
+      ]
+    },
+    {
+      "true_class": "A",
+      "pred_class": "A",
+      "gate_mean": 0.3242,
+      "link_prob": 0.692,
+      "nfr": "The system shall have high availability every day of the year.The system must be available for use between 12:00AM and 6:00PM all days of the year.",
+      "fr_context": "The System shall allow entering  storing and modifying product formulas.",
+      "top_fr_tokens": [
+        {
+          "token": "system",
+          "weight": 0.2428
+        },
+        {
+          "token": "and",
+          "weight": 0.1005
+        },
+        {
+          "token": "the",
+          "weight": 0.0765
+        },
+        {
+          "token": "modifying",
+          "weight": 0.0665
+        },
+        {
+          "token": "product",
+          "weight": 0.0556
+        }
+      ]
+    },
+    {
+      "true_class": "US",
+      "pred_class": "PE",
+      "gate_mean": 0.3419,
+      "link_prob": 0.5235,
+      "nfr": "The system shall be easy to use by callers and supervisors. Callers and supervisors must be able to accomplish any system task within 2 minutes.",
+      "fr_context": "The product shall have an intuitive user interface.",
+      "top_fr_tokens": [
+        {
+          "token": "intuitive",
+          "weight": 0.1136
+        },
+        {
+          "token": "interface",
+          "weight": 0.0932
+        },
+        {
+          "token": "product",
+          "weight": 0.0678
+        },
+        {
+          "token": "user",
+          "weight": 0.0616
+        },
+        {
+          "token": "shall",
+          "weight": 0.0601
+        }
+      ]
+    },
+    {
+      "true_class": "A",
+      "pred_class": "PE",
+      "gate_mean": 0.3517,
+      "link_prob": 0.3665,
+      "nfr": "The system must be available for use between 7:00AM and 11:59PM all days of the year.",
+      "fr_context": "Product formulas shall allow use of semi-products  which have own formulas.",
+      "top_fr_tokens": [
+        {
+          "token": "-",
+          "weight": 0.0888
+        },
+        {
+          "token": "products",
+          "weight": 0.0807
+        },
+        {
+          "token": "of",
+          "weight": 0.0687
+        },
+        {
+          "token": "formulas",
+          "weight": 0.0663
+        },
+        {
+          "token": "own",
+          "weight": 0.0663
+        }
+      ]
+    }
+  ]
+}

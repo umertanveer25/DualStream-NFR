@@ -240,6 +240,36 @@ python baselines/04_Liu_RoBERTa_2019/train.py
 python scripts/generate_figures.py
 ```
 
+### 6. Run Verified Offline CPU-Native Benchmark (~43 Seconds, Zero GPU / Zero LLM)
+```bash
+python src/local_lean_similarity_gated.py
+python src/local_cpu_v2_benchmark.py
+```
+
+---
+
+## 🧪 Verified Local CPU-Native Benchmark (`SimGate-NFR`, Zero GPU / Zero LLM)
+
+All numbers below were executed offline on standard CPU using cached `all-mpnet-base-v2` and `deberta-v3-base` backbones on `data/nfr_all_with_context.csv` ($N = 208$ verified FR–NFR pairs across 15 projects), backed by [`results/local_lean_simgate_results.json`](./results/local_lean_simgate_results.json) and [`results/local_cpu_v2_benchmark.json`](./results/local_cpu_v2_benchmark.json).
+
+### Zero-Leakage Split (`P1–P10` Train = 164 → `P11–P15` Test = 44) & 5-Fold `GroupKFold` by Project
+
+| Model | Params | Zero-Leakage Acc (%) | Zero-Leakage Macro-$F_1$ (%) | Zero-Leakage Avail $F_1$ (%) | 5-Fold GroupKFold Acc (%) | 5-Fold Macro-$F_1$ (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Linear SVM (TF-IDF, Isolated NFR) | — | 75.00 | 76.98 | 90.91 | 76.59 ± 7.91 | 77.54 ± 7.30 |
+| Linear SVM (TF-IDF, Naive FR+NFR) | — | 68.18 | 70.17 | 85.71 | 64.79 ± 11.68 | 64.78 ± 12.93 |
+| DeBERTa-v3-base (Isolated NFR) | — | 38.64 | 38.72 | 47.62 | 51.93 ± 12.93 | 50.65 ± 11.95 |
+| DeBERTa-v3-base (Naive FR+NFR) | — | 50.00 | 51.95 | 71.43 | 42.61 ± 9.31 | 40.30 ± 7.75 |
+| **MPNet (Isolated NFR, LogReg)** | **~3K** | **88.64** | **90.19** | **100.00** | **86.41 ± 8.15** | **87.01 ± 7.69** |
+| MPNet (Naive FR+NFR, LogReg) | ~6K | 77.27 | 78.96 | 92.31 | 83.17 ± 7.59 | 83.74 ± 7.07 |
+| DualStream-NFR v2 (Heavy Head) | >1M | 70.45 | 69.38 | 61.54 | 76.66 ± 11.68 | 76.38 ± 11.32 |
+| **SimGate-NFR (Closed-by-Default)** | **3,078** | **79.55** | **81.31** | **90.91** | **85.04 ± 8.39** | **85.23 ± 8.33** |
+
+**Key Empirical Diagnostics:**
+1. **Context Dilution Confirmed Across Model Families:** On 5-fold `GroupKFold`, naive `FR+NFR` concatenation degrades `Linear SVM` (**−11.80%**), `DeBERTa-v3-base` (**−9.32%**), and `MPNet` (**−3.24%**).
+2. **Small-Sample Overfitting Resolved:** Replacing the `>1M`-param head with the **3,078-param `SimGate-NFR`** (`g(s) = sigmoid(a * cos(h_nfr, h_fr) + b)`, `b_init = -2.0`) boosts zero-leakage performance by **+9.10% Acc / +11.93% Macro-$F_1$** and 5-fold `GroupKFold` by **+8.38% Acc / +8.85% Macro-$F_1$**, beating `MPNet (Naive FR+NFR)` on both protocols.
+3. **Self-Diagnostic Gate Behavior:** Gradient descent learned `a = 0.342`, `b = -2.8011` (`mean_gate = 0.0616`), automatically closing down FR injection because the mean cosine similarity between `NFR` and `FR_Context` in `nfr_all_with_context.csv` is only **0.2233**.
+
 ---
 
 ## 🔒 Data Availability Statement

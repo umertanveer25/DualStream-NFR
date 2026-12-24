@@ -1,0 +1,166 @@
+{
+  "zero_leakage_p1_p10_to_p11_p15": [
+    {
+      "model": "Linear SVM (TF-IDF, Isolated NFR)",
+      "accuracy": 75.0,
+      "macro_f1": 76.98,
+      "weighted_f1": 75.07,
+      "per_class_f1": {
+        "PE": 70.59,
+        "SE": 72.73,
+        "A": 90.91,
+        "US": 73.68
+      },
+      "latency_ms": 0.042,
+      "mcnemar_p_vs_simgate": 0.8026
+    },
+    {
+      "model": "Linear SVM (TF-IDF, Naive FR+NFR)",
+      "accuracy": 68.18,
+      "macro_f1": 70.17,
+      "weighted_f1": 67.67,
+      "per_class_f1": {
+        "PE": 66.67,
+        "SE": 64.0,
+        "A": 85.71,
+        "US": 64.29
+      },
+      "latency_ms": 0.054,
+      "mcnemar_p_vs_simgate": 0.3017
+    },
+    {
+      "model": "DeBERTa-v3-base (Isolated NFR)",
+      "accuracy": 38.64,
+      "macro_f1": 38.72,
+      "weighted_f1": 38.15,
+      "per_class_f1": {
+        "PE": 27.27,
+        "SE": 40.0,
+        "A": 47.62,
+        "US": 40.0
+      },
+      "latency_ms": 0.021,
+      "mcnemar_p_vs_simgate": 0.0003
+    },
+    {
+      "model": "DeBERTa-v3-base (Naive FR+NFR)",
+      "accuracy": 50.0,
+      "macro_f1": 51.95,
+      "weighted_f1": 49.81,
+      "per_class_f1": {
+        "PE": 44.44,
+        "SE": 38.1,
+        "A": 71.43,
+        "US": 53.85
+      },
+      "latency_ms": 0.011,
+      "mcnemar_p_vs_simgate": 0.0088
+    },
+    {
+      "model": "MPNet (Isolated NFR)",
+      "accuracy": 88.64,
+      "macro_f1": 90.19,
+      "weighted_f1": 88.2,
+      "per_class_f1": {
+        "PE": 86.96,
+        "SE": 92.31,
+        "A": 100.0,
+        "US": 81.48
+      },
+      "latency_ms": 0.01,
+      "mcnemar_p_vs_simgate": 0.1336
+    },
+    {
+      "model": "MPNet (Naive FR+NFR)",
+      "accuracy": 77.27,
+      "macro_f1": 78.96,
+      "weighted_f1": 76.06,
+      "per_class_f1": {
+        "PE": 66.67,
+        "SE": 96.0,
+        "A": 92.31,
+        "US": 60.87
+      },
+      "latency_ms": 0.022,
+      "mcnemar_p_vs_simgate": 1.0
+    },
+    {
+      "model": "SimGate-NFR (Lean DualStream, 3K params)",
+      "accuracy": 79.55,
+      "macro_f1": 81.31,
+      "weighted_f1": 79.93,
+      "per_class_f1": {
+        "PE": 74.07,
+        "SE": 83.33,
+        "A": 90.91,
+        "US": 76.92
+      },
+      "latency_ms": 0.267,
+      "mcnemar_p_vs_simgate": null
+    }
+  ],
+  "simgate_diagnostics": {
+    "learned_a": 0.342,
+    "learned_b": -2.8011,
+    "mean_gate": 0.0616,
+    "mean_cos_sim": 0.2233,
+    "gate_by_class": {
+      "PE": 0.0618,
+      "SE": 0.0608,
+      "A": 0.0615,
+      "US": 0.062
+    },
+    "trainable_params": 3078
+  },
+  "group_kfold_5_by_project": {
+    "svm_iso": {
+      "acc_mean": 76.59,
+      "acc_std": 7.91,
+      "macro_f1_mean": 77.54,
+      "macro_f1_std": 7.3,
+      "avail_f1_mean": 84.61
+    },
+    "svm_cat": {
+      "acc_mean": 64.79,
+      "acc_std": 11.68,
+      "macro_f1_mean": 64.78,
+      "macro_f1_std": 12.93,
+      "avail_f1_mean": 73.11
+    },
+    "deb_iso": {
+      "acc_mean": 51.93,
+      "acc_std": 12.93,
+      "macro_f1_mean": 50.65,
+      "macro_f1_std": 11.95,
+      "avail_f1_mean": 48.96
+    },
+    "deb_cat": {
+      "acc_mean": 42.61,
+      "acc_std": 9.31,
+      "macro_f1_mean": 40.3,
+      "macro_f1_std": 7.75,
+      "avail_f1_mean": 35.1
+    },
+    "mp_iso": {
+      "acc_mean": 86.41,
+      "acc_std": 8.15,
+      "macro_f1_mean": 87.01,
+      "macro_f1_std": 7.69,
+      "avail_f1_mean": 94.92
+    },
+    "mp_cat": {
+      "acc_mean": 83.17,
+      "acc_std": 7.59,
+      "macro_f1_mean": 83.74,
+      "macro_f1_std": 7.07,
+      "avail_f1_mean": 90.88
+    },
+    "simgate": {
+      "acc_mean": 85.04,
+      "acc_std": 8.39,
+      "macro_f1_mean": 85.23,
+      "macro_f1_std": 8.33,
+      "avail_f1_mean": 92.06
+    }
+  }
+}
