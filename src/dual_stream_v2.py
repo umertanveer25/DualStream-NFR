@@ -18,7 +18,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import Dataset, DataLoader
 from transformers import AutoTokenizer, AutoModel
-from sklearn.metrics import accuracy_score, precision_recall_fscore_support
+from sklearn.metrics import accuracy_score, precision_recall_fscore_support, roc_auc_score
 
 try:
     from peft import LoraConfig, get_peft_model, TaskType
@@ -368,19 +368,59 @@ def train_and_evaluate(
 
     model.eval()
     y_true, y_pred, gate_means = [], [], []
+    link_true, link_probs = [], []
+    traceability_examples = []
     t0 = time.perf_counter()
+    sample_offset = 0
     with torch.no_grad():
         for batch in te_loader:
-            out = model(
-                batch["nfr_input_ids"].to(device),
-                batch["nfr_attention_mask"].to(device),
-                batch["fr_input_ids"].to(device),
-                batch["fr_attention_mask"].to(device),
-            )
+            nfr_ids = batch["nfr_input_ids"].to(device)
+            nfr_mask = batch["nfr_attention_mask"].to(device)
+            fr_ids = batch["fr_input_ids"].to(device)
+            fr_mask = batch["fr_attention_mask"].to(device)
+
+            out = model(nfr_ids, nfr_mask, fr_ids, fr_mask)
             preds = torch.argmax(out["logits"], dim=-1).cpu().numpy()
             y_pred.extend(preds.tolist())
             y_true.extend(batch["label"].numpy().tolist())
-            gate_means.extend(out["gate"].mean(dim=-1).cpu().numpy().tolist())
+            g_mean = out["gate"].mean(dim=-1).cpu().numpy()
+            gate_means.extend(g_mean.tolist())
+
+            # Positive link scores
+            pos_p = torch.sigmoid(out["link_logits"]).cpu().numpy()
+            link_probs.extend(pos_p.tolist())
+            link_true.extend([1] * len(pos_p))
+
+            # Shuffled negative link scores for link-verification evaluation
+            if nfr_ids.size(0) > 1:
+                perm = torch.roll(torch.arange(nfr_ids.size(0), device=device), shifts=1)
+                neg_out = model(nfr_ids, nfr_mask, fr_ids[perm], fr_mask[perm])
+                neg_p = torch.sigmoid(neg_out["link_logits"]).cpu().numpy()
+                link_probs.extend(neg_p.tolist())
+                link_true.extend([0] * len(neg_p))
+
+            # Save up to 5 qualitative FR-token attribution examples
+            attn_w = out["attn_weights"]  # (B, L_nfr, L_fr)
+            for j in range(nfr_ids.size(0)):
+                if len(traceability_examples) < 5:
+                    n_len = int(nfr_mask[j].sum().item())
+                    f_len = int(fr_mask[j].sum().item())
+                    fr_scores = attn_w[j, :n_len, :f_len].mean(dim=0).cpu().numpy()
+                    tokens = tokenizer.convert_ids_to_tokens(fr_ids[j, :f_len].cpu().tolist())
+                    pairs = [(t.replace("\u2581", "").replace("##", ""), float(s)) for t, s in zip(tokens, fr_scores) if t not in ("<s>", "</s>", "<pad>", "[CLS]", "[SEP]", "[PAD]")]
+                    pairs.sort(key=lambda x: x[1], reverse=True)
+                    top_tokens = [{"token": t, "weight": round(w, 4)} for t, w in pairs[:5]]
+                    row_idx = sample_offset + j
+                    traceability_examples.append({
+                        "nfr_text": str(df_te.iloc[row_idx][text_col]),
+                        "fr_text": str(df_te.iloc[row_idx][ctx_col]),
+                        "true_class": TARGET_CLASSES[int(batch["label"][j].item())],
+                        "pred_class": TARGET_CLASSES[int(preds[j])],
+                        "gate_mean": round(float(g_mean[j]), 4),
+                        "link_prob": round(float(pos_p[j]), 4),
+                        "top_fr_tokens": top_tokens,
+                    })
+            sample_offset += nfr_ids.size(0)
     elapsed_ms = (time.perf_counter() - t0) * 1000.0 / max(len(y_true), 1)
 
     acc = accuracy_score(y_true, y_pred)
@@ -390,6 +430,20 @@ def train_and_evaluate(
         y_true, y_pred, labels=[0, 1, 2, 3], average=None, zero_division=0
     )
 
+    link_preds = [1 if p >= 0.5 else 0 for p in link_probs]
+    link_acc = accuracy_score(link_true, link_preds)
+    _, _, link_f1, _ = precision_recall_fscore_support(link_true, link_preds, average="binary", zero_division=0)
+    try:
+        link_auc = roc_auc_score(link_true, link_probs)
+    except Exception:
+        link_auc = 0.0
+
+    # Mean gate value per true class (for interpretability table)
+    gate_by_class = {}
+    for ci, cname in enumerate(TARGET_CLASSES):
+        vals = [g for g, yt in zip(gate_means, y_true) if yt == ci]
+        gate_by_class[cname] = round(float(np.mean(vals)), 4) if vals else 0.0
+
     metrics = {
         "model": "DualStream-NFR-v2 (Token Cross-Attn + Vector ACG + LoRA + SupCon + LinkVer)",
         "device": str(device),
@@ -397,7 +451,14 @@ def train_and_evaluate(
         "macro_f1": round(f1_macro * 100, 2),
         "weighted_f1": round(f1_weighted * 100, 2),
         "per_class_f1": {c: round(float(class_f1s[i]) * 100, 2) for i, c in enumerate(TARGET_CLASSES)},
+        "link_verification": {
+            "accuracy": round(link_acc * 100, 2),
+            "f1": round(link_f1 * 100, 2),
+            "roc_auc": round(float(link_auc) * 100, 2),
+        },
+        "mean_gate_by_class": gate_by_class,
         "mean_latency_ms_per_sample": round(elapsed_ms, 2),
+        "traceability_examples": traceability_examples,
         "y_true": y_true,
         "y_pred": y_pred,
     }
