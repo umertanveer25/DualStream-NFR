@@ -1,0 +1,416 @@
+{
+  "protocol": {
+    "backbone": "sentence-transformers/all-MiniLM-L6-v2",
+    "cv": "5-fold StratifiedKFold (random_state=42)",
+    "context_retrieval": "Train-only nearest-neighbor (zero leakage)",
+    "simgate_params": {
+      "init_a": 2.0,
+      "init_b": -2.0,
+      "epochs": 100,
+      "lr": 0.05,
+      "wd": 0.05
+    },
+    "svm_params": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "max_features": 4000,
+      "class_weight": "balanced"
+    },
+    "logreg_params": {
+      "C": 2.0,
+      "class_weight": "balanced",
+      "max_iter": 1000
+    }
+  },
+  "total_rows_all_6": 22032,
+  "total_evaluated_all_6": 22031,
+  "total_runtime_sec": 261.81,
+  "datasets": [
+    {
+      "name": "nfr.csv (Full Multi-Class)",
+      "file": "nfr.csv",
+      "total_rows": 625,
+      "evaluated_rows": 624,
+      "dropped_rare_classes": {
+        "PO": 1
+      },
+      "num_classes": 11,
+      "class_names": [
+        "A",
+        "F",
+        "FT",
+        "L",
+        "LF",
+        "MN",
+        "O",
+        "PE",
+        "SC",
+        "SE",
+        "US"
+      ],
+      "results": [
+        {
+          "model": "Linear SVM (TF-IDF, Isolated)",
+          "accuracy": 80.45,
+          "macro_f1": 71.5,
+          "weighted_f1": 80.28,
+          "mcnemar_p_vs_simgate": 0.3112
+        },
+        {
+          "model": "Linear SVM (TF-IDF, Naive Ctx+Req)",
+          "accuracy": 72.44,
+          "macro_f1": 61.93,
+          "weighted_f1": 72.46,
+          "mcnemar_p_vs_simgate": 0.001
+        },
+        {
+          "model": "MiniLM-L6-v2 (Isolated, LogReg)",
+          "accuracy": 74.84,
+          "macro_f1": 67.51,
+          "weighted_f1": 75.43,
+          "mcnemar_p_vs_simgate": 0.0111
+        },
+        {
+          "model": "MiniLM-L6-v2 (Naive Ctx+Req, LogReg)",
+          "accuracy": 72.76,
+          "macro_f1": 64.64,
+          "weighted_f1": 73.51,
+          "mcnemar_p_vs_simgate": 0.0004
+        },
+        {
+          "model": "SimGate-NFR (4237 params)",
+          "accuracy": 78.53,
+          "macro_f1": 70.85,
+          "weighted_f1": 78.57,
+          "mcnemar_p_vs_simgate": null
+        }
+      ],
+      "diagnostics": {
+        "mean_gate": 0.0394,
+        "mean_cos_sim": 0.7215,
+        "learned_a_mean": -0.0728,
+        "learned_b_mean": -3.167,
+        "trainable_params": 4237,
+        "runtime_sec": 10.57
+      }
+    },
+    {
+      "name": "Promise_Exp.csv (Full Multi-Class)",
+      "file": "Promise_Exp.csv",
+      "total_rows": 969,
+      "evaluated_rows": 969,
+      "dropped_rare_classes": {},
+      "num_classes": 12,
+      "class_names": [
+        "A",
+        "F",
+        "FT",
+        "L",
+        "LF",
+        "MN",
+        "O",
+        "PE",
+        "PO",
+        "SC",
+        "SE",
+        "US"
+      ],
+      "results": [
+        {
+          "model": "Linear SVM (TF-IDF, Isolated)",
+          "accuracy": 76.68,
+          "macro_f1": 58.98,
+          "weighted_f1": 75.92,
+          "mcnemar_p_vs_simgate": 0.1563
+        },
+        {
+          "model": "Linear SVM (TF-IDF, Naive Ctx+Req)",
+          "accuracy": 72.45,
+          "macro_f1": 56.6,
+          "weighted_f1": 72.23,
+          "mcnemar_p_vs_simgate": 0.1658
+        },
+        {
+          "model": "MiniLM-L6-v2 (Isolated, LogReg)",
+          "accuracy": 71.72,
+          "macro_f1": 61.65,
+          "weighted_f1": 72.42,
+          "mcnemar_p_vs_simgate": 0.009
+        },
+        {
+          "model": "MiniLM-L6-v2 (Naive Ctx+Req, LogReg)",
+          "accuracy": 72.14,
+          "macro_f1": 60.43,
+          "weighted_f1": 72.62,
+          "mcnemar_p_vs_simgate": 0.0658
+        },
+        {
+          "model": "SimGate-NFR (4622 params)",
+          "accuracy": 74.51,
+          "macro_f1": 62.57,
+          "weighted_f1": 74.65,
+          "mcnemar_p_vs_simgate": null
+        }
+      ],
+      "diagnostics": {
+        "mean_gate": 0.0518,
+        "mean_cos_sim": 0.6961,
+        "learned_a_mean": 0.1315,
+        "learned_b_mean": -3.0133,
+        "trainable_params": 4622,
+        "runtime_sec": 13.91
+      }
+    },
+    {
+      "name": "FNFC.csv (Full Multi-Class)",
+      "file": "FNFC.csv",
+      "total_rows": 7060,
+      "evaluated_rows": 7060,
+      "dropped_rare_classes": {},
+      "num_classes": 14,
+      "class_names": [
+        "A",
+        "AU",
+        "F",
+        "FT",
+        "LF",
+        "LL",
+        "M",
+        "O",
+        "P",
+        "PE",
+        "R",
+        "SC",
+        "SE",
+        "US"
+      ],
+      "results": [
+        {
+          "model": "Linear SVM (TF-IDF, Isolated)",
+          "accuracy": 89.07,
+          "macro_f1": 45.73,
+          "weighted_f1": 88.93,
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "Linear SVM (TF-IDF, Naive Ctx+Req)",
+          "accuracy": 85.95,
+          "macro_f1": 40.51,
+          "weighted_f1": 86.57,
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "MiniLM-L6-v2 (Isolated, LogReg)",
+          "accuracy": 68.24,
+          "macro_f1": 35.17,
+          "weighted_f1": 74.24,
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "MiniLM-L6-v2 (Naive Ctx+Req, LogReg)",
+          "accuracy": 69.52,
+          "macro_f1": 33.19,
+          "weighted_f1": 75.21,
+          "mcnemar_p_vs_simgate": 0.0097
+        },
+        {
+          "model": "SimGate-NFR (5392 params)",
+          "accuracy": 70.69,
+          "macro_f1": 35.55,
+          "weighted_f1": 76.07,
+          "mcnemar_p_vs_simgate": null
+        }
+      ],
+      "diagnostics": {
+        "mean_gate": 0.0193,
+        "mean_cos_sim": 0.704,
+        "learned_a_mean": -0.4558,
+        "learned_b_mean": -3.628,
+        "trainable_params": 5392,
+        "runtime_sec": 105.5
+      }
+    },
+    {
+      "name": "DOSSPRE (Full 11-Class)",
+      "file": "DOSSPRE_multi_class.csv",
+      "total_rows": 1316,
+      "evaluated_rows": 1316,
+      "dropped_rare_classes": {},
+      "num_classes": 11,
+      "class_names": [
+        "AUD",
+        "AVA",
+        "CON",
+        "IMM",
+        "IND",
+        "INT",
+        "MAI",
+        "NSR",
+        "SUR",
+        "THE",
+        "THO"
+      ],
+      "results": [
+        {
+          "model": "Linear SVM (TF-IDF, Isolated)",
+          "accuracy": 74.24,
+          "macro_f1": 57.96,
+          "weighted_f1": 73.73,
+          "mcnemar_p_vs_simgate": 0.1248
+        },
+        {
+          "model": "Linear SVM (TF-IDF, Naive Ctx+Req)",
+          "accuracy": 69.3,
+          "macro_f1": 53.15,
+          "weighted_f1": 70.07,
+          "mcnemar_p_vs_simgate": 0.0292
+        },
+        {
+          "model": "MiniLM-L6-v2 (Isolated, LogReg)",
+          "accuracy": 67.1,
+          "macro_f1": 57.49,
+          "weighted_f1": 69.15,
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "MiniLM-L6-v2 (Naive Ctx+Req, LogReg)",
+          "accuracy": 65.05,
+          "macro_f1": 52.97,
+          "weighted_f1": 67.31,
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "SimGate-NFR (4237 params)",
+          "accuracy": 72.19,
+          "macro_f1": 59.64,
+          "weighted_f1": 73.56,
+          "mcnemar_p_vs_simgate": null
+        }
+      ],
+      "diagnostics": {
+        "mean_gate": 0.0259,
+        "mean_cos_sim": 0.7761,
+        "learned_a_mean": -0.2553,
+        "learned_b_mean": -3.4544,
+        "trainable_params": 4237,
+        "runtime_sec": 11.01
+      }
+    },
+    {
+      "name": "NICE.csv (Full Binary Quality)",
+      "file": "NICE.csv",
+      "total_rows": 622,
+      "evaluated_rows": 622,
+      "dropped_rare_classes": {},
+      "num_classes": 2,
+      "class_names": [
+        "0",
+        "1"
+      ],
+      "results": [
+        {
+          "model": "Linear SVM (TF-IDF, Isolated)",
+          "accuracy": 91.32,
+          "macro_f1": 90.86,
+          "weighted_f1": 91.32,
+          "mcnemar_p_vs_simgate": 0.0647
+        },
+        {
+          "model": "Linear SVM (TF-IDF, Naive Ctx+Req)",
+          "accuracy": 88.75,
+          "macro_f1": 88.23,
+          "weighted_f1": 88.79,
+          "mcnemar_p_vs_simgate": 1.0
+        },
+        {
+          "model": "MiniLM-L6-v2 (Isolated, LogReg)",
+          "accuracy": 86.98,
+          "macro_f1": 86.55,
+          "weighted_f1": 87.09,
+          "mcnemar_p_vs_simgate": 0.1845
+        },
+        {
+          "model": "MiniLM-L6-v2 (Naive Ctx+Req, LogReg)",
+          "accuracy": 86.5,
+          "macro_f1": 86.03,
+          "weighted_f1": 86.6,
+          "mcnemar_p_vs_simgate": 0.1182
+        },
+        {
+          "model": "SimGate-NFR (772 params)",
+          "accuracy": 88.59,
+          "macro_f1": 88.14,
+          "weighted_f1": 88.66,
+          "mcnemar_p_vs_simgate": null
+        }
+      ],
+      "diagnostics": {
+        "mean_gate": 0.0988,
+        "mean_cos_sim": 0.719,
+        "learned_a_mean": 0.6294,
+        "learned_b_mean": -2.9641,
+        "trainable_params": 772,
+        "runtime_sec": 6.53
+      }
+    },
+    {
+      "name": "Pure_Annotate (Full Binary NFR)",
+      "file": "Pure_Annotate_Dataset (2).csv",
+      "total_rows": 11440,
+      "evaluated_rows": 11440,
+      "dropped_rare_classes": {},
+      "num_classes": 2,
+      "class_names": [
+        "0",
+        "1"
+      ],
+      "results": [
+        {
+          "model": "Linear SVM (TF-IDF, Isolated)",
+          "accuracy": 89.84,
+          "macro_f1": 83.27,
+          "weighted_f1": 90.26,
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "Linear SVM (TF-IDF, Naive Ctx+Req)",
+          "accuracy": 89.79,
+          "macro_f1": 83.31,
+          "weighted_f1": 90.24,
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "MiniLM-L6-v2 (Isolated, LogReg)",
+          "accuracy": 84.72,
+          "macro_f1": 77.51,
+          "weighted_f1": 86.0,
+          "mcnemar_p_vs_simgate": 0.0001
+        },
+        {
+          "model": "MiniLM-L6-v2 (Naive Ctx+Req, LogReg)",
+          "accuracy": 85.58,
+          "macro_f1": 78.65,
+          "weighted_f1": 86.75,
+          "mcnemar_p_vs_simgate": 0.9236
+        },
+        {
+          "model": "SimGate-NFR (772 params)",
+          "accuracy": 85.55,
+          "macro_f1": 78.61,
+          "weighted_f1": 86.73,
+          "mcnemar_p_vs_simgate": null
+        }
+      ],
+      "diagnostics": {
+        "mean_gate": 0.4961,
+        "mean_cos_sim": 0.7861,
+        "learned_a_mean": 1.9968,
+        "learned_b_mean": -1.5853,
+        "trainable_params": 772,
+        "runtime_sec": 96.34
+      }
+    }
+  ]
+}
