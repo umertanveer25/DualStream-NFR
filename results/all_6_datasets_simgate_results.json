@@ -1,0 +1,586 @@
+{
+  "source_directory": "B:\\Dataset",
+  "num_datasets": 6,
+  "total_rows_across_all_6_files": 22032,
+  "total_runtime_sec": 292.88,
+  "datasets": [
+    {
+      "dataset": "nfr.csv (Canonical PROMISE)",
+      "task": "4-class NFR (PE/SE/A/US)",
+      "total_rows_in_file": 625,
+      "evaluated_rows": 208,
+      "class_counts": {
+        "F": 255,
+        "US": 67,
+        "SE": 66,
+        "O": 62,
+        "PE": 54,
+        "LF": 38,
+        "A": 21,
+        "SC": 21,
+        "MN": 17,
+        "L": 13,
+        "FT": 10,
+        "PO": 1
+      },
+      "cv_protocol": "5-fold GroupKFold (ProjectID)",
+      "backbone": "MPNet",
+      "results": [
+        {
+          "model": "Linear SVM (TF-IDF, Isolated)",
+          "accuracy": 75.96,
+          "macro_f1": 76.75,
+          "weighted_f1": 75.54,
+          "per_class_f1": {
+            "PE": 66.67,
+            "SE": 79.14,
+            "A": 85.0,
+            "US": 76.19
+          },
+          "mcnemar_p_vs_simgate": 0.002
+        },
+        {
+          "model": "Linear SVM (TF-IDF, Naive Ctx+Req)",
+          "accuracy": 67.31,
+          "macro_f1": 65.89,
+          "weighted_f1": 67.22,
+          "per_class_f1": {
+            "PE": 62.0,
+            "SE": 70.92,
+            "A": 60.87,
+            "US": 69.77
+          },
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "MPNet (Isolated, LogReg)",
+          "accuracy": 87.5,
+          "macro_f1": 87.41,
+          "weighted_f1": 87.34,
+          "per_class_f1": {
+            "PE": 82.69,
+            "SE": 93.43,
+            "A": 88.89,
+            "US": 84.62
+          },
+          "mcnemar_p_vs_simgate": 0.7893
+        },
+        {
+          "model": "MPNet (Naive Ctx+Req, LogReg)",
+          "accuracy": 82.21,
+          "macro_f1": 81.94,
+          "weighted_f1": 82.11,
+          "per_class_f1": {
+            "PE": 80.0,
+            "SE": 86.13,
+            "A": 81.63,
+            "US": 80.0
+          },
+          "mcnemar_p_vs_simgate": 0.1508
+        },
+        {
+          "model": "SimGate-NFR (3078 params)",
+          "accuracy": 86.54,
+          "macro_f1": 86.62,
+          "weighted_f1": 86.37,
+          "per_class_f1": {
+            "PE": 76.47,
+            "SE": 94.03,
+            "A": 90.48,
+            "US": 85.51
+          },
+          "mcnemar_p_vs_simgate": null
+        }
+      ],
+      "diagnostics": {
+        "mean_gate": 0.042,
+        "mean_cos_sim": 0.562,
+        "learned_a_mean": -0.0578,
+        "learned_b_mean": -3.1059,
+        "trainable_params": 3078,
+        "mean_latency_ms": 0.0235
+      }
+    },
+    {
+      "dataset": "Promise_Exp.csv (PROMISE-Extended)",
+      "task": "4-class NFR (PE/SE/A/US)",
+      "total_rows_in_file": 969,
+      "evaluated_rows": 308,
+      "class_counts": {
+        "F": 444,
+        "SE": 125,
+        "US": 85,
+        "O": 77,
+        "PE": 67,
+        "LF": 49,
+        "A": 31,
+        "MN": 24,
+        "SC": 22,
+        "FT": 18,
+        "L": 15,
+        "PO": 12
+      },
+      "cv_protocol": "5-fold StratifiedKFold",
+      "backbone": "MPNet",
+      "results": [
+        {
+          "model": "Linear SVM (TF-IDF, Isolated)",
+          "accuracy": 86.04,
+          "macro_f1": 84.83,
+          "weighted_f1": 85.92,
+          "per_class_f1": {
+            "PE": 79.03,
+            "SE": 90.48,
+            "A": 84.75,
+            "US": 85.08
+          },
+          "mcnemar_p_vs_simgate": 0.0035
+        },
+        {
+          "model": "Linear SVM (TF-IDF, Naive Ctx+Req)",
+          "accuracy": 83.12,
+          "macro_f1": 81.87,
+          "weighted_f1": 83.1,
+          "per_class_f1": {
+            "PE": 83.08,
+            "SE": 84.8,
+            "A": 76.67,
+            "US": 82.95
+          },
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "MPNet (Isolated, LogReg)",
+          "accuracy": 93.51,
+          "macro_f1": 93.2,
+          "weighted_f1": 93.49,
+          "per_class_f1": {
+            "PE": 91.97,
+            "SE": 95.62,
+            "A": 93.75,
+            "US": 91.46
+          },
+          "mcnemar_p_vs_simgate": 0.7237
+        },
+        {
+          "model": "MPNet (Naive Ctx+Req, LogReg)",
+          "accuracy": 89.29,
+          "macro_f1": 87.88,
+          "weighted_f1": 89.29,
+          "per_class_f1": {
+            "PE": 86.96,
+            "SE": 93.6,
+            "A": 84.38,
+            "US": 86.59
+          },
+          "mcnemar_p_vs_simgate": 0.0371
+        },
+        {
+          "model": "SimGate-NFR (3078 params)",
+          "accuracy": 92.86,
+          "macro_f1": 92.04,
+          "weighted_f1": 92.86,
+          "per_class_f1": {
+            "PE": 90.37,
+            "SE": 95.62,
+            "A": 90.62,
+            "US": 91.57
+          },
+          "mcnemar_p_vs_simgate": null
+        }
+      ],
+      "diagnostics": {
+        "mean_gate": 0.0464,
+        "mean_cos_sim": 0.5484,
+        "learned_a_mean": 0.0157,
+        "learned_b_mean": -3.034,
+        "trainable_params": 3078,
+        "mean_latency_ms": 0.0192
+      }
+    },
+    {
+      "dataset": "FNFC.csv (Industrial FNFC)",
+      "task": "4-class NFR (PE/SE/A/US)",
+      "total_rows_in_file": 7060,
+      "evaluated_rows": 540,
+      "class_counts": {
+        "F": 6030,
+        "SE": 243,
+        "AU": 130,
+        "P": 120,
+        "A": 114,
+        "PE": 104,
+        "US": 79,
+        "O": 60,
+        "LL": 52,
+        "R": 49,
+        "M": 37,
+        "LF": 23,
+        "FT": 10,
+        "SC": 9
+      },
+      "cv_protocol": "5-fold StratifiedKFold",
+      "backbone": "MiniLM-L6-v2",
+      "results": [
+        {
+          "model": "Linear SVM (TF-IDF, Isolated)",
+          "accuracy": 84.26,
+          "macro_f1": 81.93,
+          "weighted_f1": 84.02,
+          "per_class_f1": {
+            "PE": 77.23,
+            "SE": 90.02,
+            "A": 79.64,
+            "US": 80.82
+          },
+          "mcnemar_p_vs_simgate": 0.8339
+        },
+        {
+          "model": "Linear SVM (TF-IDF, Naive Ctx+Req)",
+          "accuracy": 79.63,
+          "macro_f1": 77.29,
+          "weighted_f1": 79.3,
+          "per_class_f1": {
+            "PE": 74.49,
+            "SE": 84.35,
+            "A": 77.21,
+            "US": 73.1
+          },
+          "mcnemar_p_vs_simgate": 0.0054
+        },
+        {
+          "model": "MiniLM-L6-v2 (Isolated, LogReg)",
+          "accuracy": 85.0,
+          "macro_f1": 82.32,
+          "weighted_f1": 85.23,
+          "per_class_f1": {
+            "PE": 78.43,
+            "SE": 93.84,
+            "A": 76.03,
+            "US": 80.98
+          },
+          "mcnemar_p_vs_simgate": 1.0
+        },
+        {
+          "model": "MiniLM-L6-v2 (Naive Ctx+Req, LogReg)",
+          "accuracy": 84.26,
+          "macro_f1": 81.87,
+          "weighted_f1": 84.38,
+          "per_class_f1": {
+            "PE": 80.79,
+            "SE": 91.86,
+            "A": 74.58,
+            "US": 80.25
+          },
+          "mcnemar_p_vs_simgate": 0.7794
+        },
+        {
+          "model": "SimGate-NFR (1542 params)",
+          "accuracy": 84.81,
+          "macro_f1": 82.06,
+          "weighted_f1": 84.87,
+          "per_class_f1": {
+            "PE": 77.83,
+            "SE": 92.95,
+            "A": 77.45,
+            "US": 80.0
+          },
+          "mcnemar_p_vs_simgate": null
+        }
+      ],
+      "diagnostics": {
+        "mean_gate": 0.0297,
+        "mean_cos_sim": 0.6327,
+        "learned_a_mean": -0.2501,
+        "learned_b_mean": -3.3372,
+        "trainable_params": 1542,
+        "mean_latency_ms": 0.0149
+      }
+    },
+    {
+      "dataset": "DOSSPRE_multi_class.csv",
+      "task": "11-class Security Requirements",
+      "total_rows_in_file": 1316,
+      "evaluated_rows": 1316,
+      "class_counts": {
+        "NSR": 801,
+        "THE": 94,
+        "CON": 67,
+        "THO": 60,
+        "MAI": 58,
+        "IMM": 47,
+        "IND": 45,
+        "AVA": 39,
+        "AUD": 38,
+        "SUR": 34,
+        "INT": 33
+      },
+      "cv_protocol": "5-fold StratifiedKFold",
+      "backbone": "MPNet",
+      "results": [
+        {
+          "model": "Linear SVM (TF-IDF, Isolated)",
+          "accuracy": 74.24,
+          "macro_f1": 57.96,
+          "weighted_f1": 73.73,
+          "per_class_f1": {
+            "AUD": 41.79,
+            "AVA": 58.23,
+            "CON": 63.64,
+            "IMM": 48.19,
+            "IND": 44.68,
+            "INT": 51.72,
+            "MAI": 68.42,
+            "NSR": 84.46,
+            "SUR": 60.32,
+            "THE": 67.02,
+            "THO": 49.09
+          },
+          "mcnemar_p_vs_simgate": 0.7592
+        },
+        {
+          "model": "Linear SVM (TF-IDF, Naive Ctx+Req)",
+          "accuracy": 72.04,
+          "macro_f1": 57.16,
+          "weighted_f1": 72.46,
+          "per_class_f1": {
+            "AUD": 39.02,
+            "AVA": 58.33,
+            "CON": 69.06,
+            "IMM": 44.68,
+            "IND": 46.46,
+            "INT": 49.28,
+            "MAI": 67.86,
+            "NSR": 83.19,
+            "SUR": 63.89,
+            "THE": 58.65,
+            "THO": 48.33
+          },
+          "mcnemar_p_vs_simgate": 0.0285
+        },
+        {
+          "model": "MPNet (Isolated, LogReg)",
+          "accuracy": 68.09,
+          "macro_f1": 58.8,
+          "weighted_f1": 70.13,
+          "per_class_f1": {
+            "AUD": 45.9,
+            "AVA": 59.34,
+            "CON": 67.95,
+            "IMM": 51.72,
+            "IND": 54.69,
+            "INT": 47.37,
+            "MAI": 65.69,
+            "NSR": 77.66,
+            "SUR": 63.16,
+            "THE": 66.38,
+            "THO": 46.98
+          },
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "MPNet (Naive Ctx+Req, LogReg)",
+          "accuracy": 68.54,
+          "macro_f1": 59.16,
+          "weighted_f1": 70.62,
+          "per_class_f1": {
+            "AUD": 43.86,
+            "AVA": 64.86,
+            "CON": 69.62,
+            "IMM": 47.06,
+            "IND": 51.09,
+            "INT": 50.67,
+            "MAI": 66.67,
+            "NSR": 78.3,
+            "SUR": 63.16,
+            "THE": 65.52,
+            "THO": 50.0
+          },
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "SimGate-NFR (8461 params)",
+          "accuracy": 74.7,
+          "macro_f1": 62.08,
+          "weighted_f1": 75.87,
+          "per_class_f1": {
+            "AUD": 44.21,
+            "AVA": 68.35,
+            "CON": 71.72,
+            "IMM": 57.41,
+            "IND": 56.88,
+            "INT": 46.15,
+            "MAI": 70.87,
+            "NSR": 85.06,
+            "SUR": 61.11,
+            "THE": 68.2,
+            "THO": 52.94
+          },
+          "mcnemar_p_vs_simgate": null
+        }
+      ],
+      "diagnostics": {
+        "mean_gate": 0.0475,
+        "mean_cos_sim": 0.8102,
+        "learned_a_mean": 0.1145,
+        "learned_b_mean": -3.1115,
+        "trainable_params": 8461,
+        "mean_latency_ms": 0.0041
+      }
+    },
+    {
+      "dataset": "NICE.csv",
+      "task": "Binary Quality vs Non-Quality (IsQuality)",
+      "total_rows_in_file": 622,
+      "evaluated_rows": 622,
+      "class_counts": {
+        "1": 381,
+        "0": 241
+      },
+      "cv_protocol": "5-fold GroupKFold (ProjectID)",
+      "backbone": "MPNet",
+      "results": [
+        {
+          "model": "Linear SVM (TF-IDF, Isolated)",
+          "accuracy": 74.12,
+          "macro_f1": 67.94,
+          "weighted_f1": 71.11,
+          "per_class_f1": {
+            "Non-Quality": 53.87,
+            "Quality": 82.01
+          },
+          "mcnemar_p_vs_simgate": 0.4926
+        },
+        {
+          "model": "Linear SVM (TF-IDF, Naive Ctx+Req)",
+          "accuracy": 72.51,
+          "macro_f1": 65.2,
+          "weighted_f1": 68.79,
+          "per_class_f1": {
+            "Non-Quality": 49.26,
+            "Quality": 81.15
+          },
+          "mcnemar_p_vs_simgate": 0.1183
+        },
+        {
+          "model": "MPNet (Isolated, LogReg)",
+          "accuracy": 80.55,
+          "macro_f1": 78.92,
+          "weighted_f1": 80.24,
+          "per_class_f1": {
+            "Non-Quality": 73.05,
+            "Quality": 84.78
+          },
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "MPNet (Naive Ctx+Req, LogReg)",
+          "accuracy": 79.1,
+          "macro_f1": 77.41,
+          "weighted_f1": 78.8,
+          "per_class_f1": {
+            "Non-Quality": 71.24,
+            "Quality": 83.59
+          },
+          "mcnemar_p_vs_simgate": 0.0176
+        },
+        {
+          "model": "SimGate-NFR (1540 params)",
+          "accuracy": 75.72,
+          "macro_f1": 73.02,
+          "weighted_f1": 74.94,
+          "per_class_f1": {
+            "Non-Quality": 64.47,
+            "Quality": 81.56
+          },
+          "mcnemar_p_vs_simgate": null
+        }
+      ],
+      "diagnostics": {
+        "mean_gate": 0.0978,
+        "mean_cos_sim": 0.75,
+        "learned_a_mean": 0.7591,
+        "learned_b_mean": -2.8272,
+        "trainable_params": 1540,
+        "mean_latency_ms": 0.0206
+      }
+    },
+    {
+      "dataset": "Pure_Annotate_Dataset (2).csv",
+      "task": "Binary NFR Detection (NFR_boolean)",
+      "total_rows_in_file": 11440,
+      "evaluated_rows": 11440,
+      "class_counts": {
+        "0": 9532,
+        "1": 1908
+      },
+      "cv_protocol": "5-fold StratifiedKFold",
+      "backbone": "MiniLM-L6-v2",
+      "results": [
+        {
+          "model": "Linear SVM (TF-IDF, Isolated)",
+          "accuracy": 89.84,
+          "macro_f1": 83.27,
+          "weighted_f1": 90.26,
+          "per_class_f1": {
+            "FR/Non-NFR": 93.76,
+            "NFR": 72.77
+          },
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "Linear SVM (TF-IDF, Naive Ctx+Req)",
+          "accuracy": 90.47,
+          "macro_f1": 84.44,
+          "weighted_f1": 90.9,
+          "per_class_f1": {
+            "FR/Non-NFR": 94.13,
+            "NFR": 74.75
+          },
+          "mcnemar_p_vs_simgate": 0.0
+        },
+        {
+          "model": "MiniLM-L6-v2 (Isolated, LogReg)",
+          "accuracy": 84.59,
+          "macro_f1": 77.38,
+          "weighted_f1": 85.89,
+          "per_class_f1": {
+            "FR/Non-NFR": 90.15,
+            "NFR": 64.61
+          },
+          "mcnemar_p_vs_simgate": 0.0001
+        },
+        {
+          "model": "MiniLM-L6-v2 (Naive Ctx+Req, LogReg)",
+          "accuracy": 85.59,
+          "macro_f1": 78.63,
+          "weighted_f1": 86.75,
+          "per_class_f1": {
+            "FR/Non-NFR": 90.82,
+            "NFR": 66.44
+          },
+          "mcnemar_p_vs_simgate": 0.2893
+        },
+        {
+          "model": "SimGate-NFR (772 params)",
+          "accuracy": 85.38,
+          "macro_f1": 78.44,
+          "weighted_f1": 86.59,
+          "per_class_f1": {
+            "FR/Non-NFR": 90.68,
+            "NFR": 66.19
+          },
+          "mcnemar_p_vs_simgate": null
+        }
+      ],
+      "diagnostics": {
+        "mean_gate": 0.4931,
+        "mean_cos_sim": 0.7989,
+        "learned_a_mean": 1.9628,
+        "learned_b_mean": -1.5966,
+        "trainable_params": 772,
+        "mean_latency_ms": 0.0008
+      }
+    }
+  ]
+}
