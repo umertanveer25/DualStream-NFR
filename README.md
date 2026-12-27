@@ -1,4 +1,4 @@
-# SimGate-NFR (DualStream-NFR): Closed-by-Default Similarity-Gated Dual-Stream Architecture for Context-Aware Non-Functional Requirement Classification
+# SimGate-NFR: Adaptive Similarity Gating for Non-Functional Requirement Classification
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-3776AB.svg?style=flat&logo=python&logoColor=white)](https://www.python.org/downloads/)
 [![PyTorch 2.5 CPU](https://img.shields.io/badge/PyTorch-2.5%2B%20CPU-EE4C2C.svg?style=flat&logo=pytorch&logoColor=white)](https://pytorch.org/)
