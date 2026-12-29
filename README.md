@@ -7,88 +7,82 @@
 [![Corpora](https://img.shields.io/badge/Verified%20Corpora-6%20Datasets%20(22%2C032%20rows)-blue.svg?style=flat)](./results/all_6_datasets_simgate_results.json)
 [![Compute](https://img.shields.io/badge/Hardware-Zero%20GPU%20%7C%20Zero%20LLM%20%7C%20Offline%20CPU-brightgreen.svg?style=flat)](./src/run_all_6_datasets_simgate.py)
 
-> **Authors:** Umer Tanveer, Hashim Ali, and Kiran Falak Sher  
+> **Authors:** Umer Tanveer (`umertanveer@awkum.edu.pk`, ORCID: `0000-0002-2977-7257`), Hashim Ali, and Kiran Falak Sher  
 > *Department of Computer Science, Abdul Wali Khan University Mardan, Mardan, Pakistan*
 
 ---
 
 ## Executive Summary
 
-Automated classification of **Non-Functional Requirements (NFRs)** often pairs quality requirements with Functional Requirement (FR) context. Across **6 real requirements engineering corpora (`22,032` total rows)** evaluated **100% offline on standard CPU (zero GPU, zero LLM)**, we demonstrate two empirically reproducible failure modes and a lean architectural solution:
+Automated classification of **Non-Functional Requirements (NFRs)** often pairs quality requirements with Functional Requirement (FR) context. Across **six public requirements engineering corpora (`22,032` total rows)** evaluated **100% offline on standard CPU hardware (zero GPU, zero LLM)**, this repository demonstrates two reproducible failure modes and a lean architectural solution:
 
-1. **Single-Stream Context Dilution:** Naive `Ctx + Req` concatenation degrades accuracy across **5 of 6 corpora** (e.g., `Linear SVM` drops **−8.65%** on `nfr.csv`, `MPNet` drops **−5.29%** on `nfr.csv` and **−4.22%** on `Promise_Exp.csv`).
-2. **Small-Sample Overfitting in Heavy Fusion Heads:** Under strict cross-project splits ($N_{\text{train}} = 164$), a heavy `>1M`-parameter dual-stream head (`H-CLAF` + token cross-attention + `SupCon` + `LinkVer`) drops to **70.45% Acc / 69.38% Macro-$F_1$** (`76.66%` 5-fold `GroupKFold`).
-3. **Solution — `SimGate-NFR` (3,078 params for 4-class `MPNet`):** A **closed-by-default 2-parameter learnable cosine-similarity gate** over decoupled frozen encoder streams:
+1. **Single-Stream Context Dilution:** Naive `Ctx + Req` concatenation degrades accuracy across **5 of 6 corpora** (`Linear SVM` drops **−8.65 pp** on `PROMISE-NFR`, `MPNet` drops **−5.29 pp** on `PROMISE-NFR` and **−4.22 pp** on `Promise_Exp.csv`).
+2. **Small-Sample Overfitting in Over-Parameterized Fusion Heads:** Under strict zero-leakage cross-project splits ($N_{\text{train}} = 164$), an over-parameterized `>1M`-parameter dual-stream head drops to **70.45% Acc / 69.38% Macro-$F_1$** (`76.66%` 5-fold `GroupKFold`).
+3. **Solution — `SimGate-NFR` (3,078 trainable params for 4-class `MPNet`):** A **closed-by-default two-parameter learnable cosine-similarity gate** over decoupled frozen encoder streams:
    $$g(s) = \sigma\!\big(a \cdot \cos(\hat{h}_{\text{NFR}}, \hat{h}_{\text{FR}}) + b\big), \quad b_{\text{init}} = -2.0, \quad z = \text{Norm}\!\big(\hat{h}_{\text{NFR}} + g(s)\,\hat{h}_{\text{FR}}\big)$$
-   With **zero manual retuning**, the gate **auto-closes (`g = 0.03–0.05`)** when context causes dilution and **auto-opens ~16× wider (`g = 0.49`)** when context helps (`Pure_Annotate`, `11,440` rows).
+   With **zero manual retuning**, the gate **auto-closes (`g = 0.019–0.052`)** on diluting multi-class tasks and **auto-opens ~16–25× wider (`g = 0.493–0.496`)** when context helps (`Pure_Annotate`, `11,440` rows). Under strict unseen-project evaluation, **`SimGate-NFR`** outperforms the GPU-trained MDPI *Electronics* 2026 context-aware base paper (**Almohammady et al., 2026**) on Accuracy (**86.54%** vs. **86.00%**), Macro-$F_1$ (**86.62%** vs. **80.00%**, **+6.62 pp**), and Availability $F_1$ (**90.48%** vs. **67.00%**, **+23.48 pp**), while showing a **3.4× smaller** sentence-level vs. project-level leakage gap (**+4.96 pp** vs. **+17.00 pp**).
 
 ---
 
-## Verified Figures (Generated Directly from JSON Results)
+## Verified Main Figures (600 DPI)
 
 ### Figure 1: Input Formulation Paradigms
 <p align="center">
-  <img src="figures/Figure_2_Input_Formulations.png" alt="Figure 1: Input Formulations" width="90%">
+  <img src="figures/Figure_1_Input_Formulations_Fixed_600dpi.png" alt="Figure 1: Input Formulations" width="95%">
 </p>
 
-### Figure 2: `SimGate-NFR` Architecture (3,078 Trainable Params, Zero GPU)
+### Figure 2: `SimGate-NFR` Architecture (3,078 Trainable Params, Offline CPU)
 <p align="center">
   <img src="figures/Figure_2_SimGate_NFR_Architecture.png" alt="Figure 2: SimGate-NFR Architecture" width="95%">
 </p>
 
-### Figure 3: Verified Accuracy Across All 6 Datasets (`22,032` Total Rows)
+### Figure 3: Consolidated 6-Panel Empirical Results (`2×3`, Generated Directly from JSON)
 <p align="center">
-  <img src="figures/Figure_3_6Dataset_Accuracy_Comparison.png" alt="Figure 3: 6-Dataset Accuracy Comparison" width="95%">
-</p>
-
-### Figure 4: Context Dilution Impact vs. `SimGate-NFR` Recovery
-<p align="center">
-  <img src="figures/Figure_4_Context_Dilution_Delta.png" alt="Figure 4: Context Dilution Delta" width="90%">
-</p>
-
-### Figure 5: Adaptive Self-Regulation of `SimGate-NFR` Across 6 Corpora
-<p align="center">
-  <img src="figures/Figure_5_Adaptive_Gate_Law.png" alt="Figure 5: Adaptive Gate Law" width="88%">
-</p>
-
-### Figure 6: Parameter Efficiency (`>1M` vs. `3,078` Params) & Per-Class $F_1$
-<p align="center">
-  <img src="figures/Figure_6_Overfitting_and_PerClass_F1.png" alt="Figure 6: Overfitting and Per-Class F1" width="95%">
+  <img src="figures/Figure_3_to_6_Combined_2x3_600dpi.png" alt="Figure 3: Consolidated 6-Panel Empirical Results" width="98%">
 </p>
 
 ---
 
-## Complete Verified 6-Dataset Results (`22,032` Total Rows)
+## Complete Verified Results (Tables 3–9 Parity)
 
-### A. Unified Protocol (`22,031 / 22,032` Rows — Identical Backbone, CV & Hyperparameters)
-Generated by [`src/run_all_6_datasets_unified.py`](./src/run_all_6_datasets_unified.py) (`all-MiniLM-L6-v2`, 5-fold `StratifiedKFold`, train-only context retrieval, `epochs=100, lr=0.05`) and logged in [`results/unified_all_6_datasets_results.json`](./results/unified_all_6_datasets_results.json).
+### A. Unified 6-Dataset Protocol (`22,031 / 22,032` Rows — Identical Backbone, CV & Hyperparameters)
+Generated by [`src/run_all_6_datasets_unified.py`](./src/run_all_6_datasets_unified.py) (`all-MiniLM-L6-v2`, 5-fold `StratifiedKFold`, train-only nearest-neighbor context retrieval, `epochs=100, lr=0.05`) and logged in [`results/unified_all_6_datasets_results.json`](./results/unified_all_6_datasets_results.json).
 
-| Dataset File | Total / Eval Rows | Classes | SVM (Iso / Naive) Acc (%) | MiniLM (Iso / Naive) Acc (%) | **SimGate-NFR Acc (%)** | Gain vs Iso / Naive | **McNemar $p$ (Iso / Naive)** | **Learned `mean_gate`** |
+| Dataset | Total / Eval Rows | Classes | SVM (Iso / Naive) Acc (%) | MiniLM (Iso / Naive) Acc (%) | **SimGate-NFR Acc (%)** | Gain vs Iso / Naive | **McNemar $p$ (Iso / Naive)** | **Learned `mean_gate`** |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `nfr.csv` | 625 / 624 | 11 | 80.45 / 72.44 | 74.84 / 72.76 | **78.53** | +3.69% / +5.77% | **0.0111 / 0.0004** | **0.0394** |
+| `PROMISE-NFR` (`nfr.csv`) | 625 / 624 | 11 | 80.45 / 72.44 | 74.84 / 72.76 | **78.53** | +3.69% / +5.77% | **0.0111 / 0.0004** | **0.0394** |
 | `Promise_Exp.csv` | 969 / 969 | 12 | 76.68 / 72.45 | 71.72 / 72.14 | **74.51** | +2.79% / +2.37% | **0.0090** / 0.0658 | **0.0518** |
 | `FNFC.csv` | 7,060 / 7,060 | 14 | 89.07 / 85.95 | 68.24 / 69.52 | **70.69** | +2.45% / +1.17% | **<0.0001 / 0.0097** | **0.0193** |
-| `DOSSPRE_multi_class.csv` | 1,316 / 1,316 | 11 | 74.24 / 69.30 | 67.10 / 65.05 | **72.19** | +5.09% / +7.14% | **<0.0001 / <0.0001** | **0.0259** |
+| `DOSSPRE` (`DOSSPRE_multi_class.csv`) | 1,316 / 1,316 | 11 | 74.24 / 69.30 | 67.10 / 65.05 | **72.19** | +5.09% / +7.14% | **<0.0001 / <0.0001** | **0.0259** |
 | `NICE.csv` | 622 / 622 | 2 | 91.32 / 88.75 | 86.98 / 86.50 | **88.59** | +1.61% / +2.09% | 0.1845 / 0.1182 | **0.0988** |
-| `Pure_Annotate_Dataset (2).csv` | 11,440 / 11,440 | 2 | 89.84 / 89.79 | 84.72 / 85.58 | **85.55** | +0.83% / −0.03% | **0.0001** / 0.9236 | **0.4961** |
+| `Pure_Annotate` | 11,440 / 11,440 | 2 | 89.84 / 89.79 | 84.72 / 85.58 | **85.55** | +0.83% / −0.03% | **0.0001** / 0.9236 | **0.4961** |
 
-- **6/6 wins** over same-backbone `MiniLM (Isolated)` (**5/6 statistically significant**, $p \le 0.0111$).
-- **5/6 wins** over same-backbone `MiniLM (Naive Ctx+Req)` (**3/6 statistically significant**, $p \le 0.0097$).
-- **Lean vs. Heavy ablation (`nfr_all_with_context.csv`):** Heavy `>1M`-param `DualStream v2` (`70.45%` zero-leakage / `76.66%` 5-fold) vs. Lean `3,078`-param `SimGate-NFR` (**`79.55%`** zero-leakage / **`85.04%`** 5-fold GroupKFold).
+- **6/6 wins** over `MiniLM (Isolated)` (**5/6 statistically significant**, $p \le 0.0111$).
+- **5/6 wins** over `MiniLM (Naive Ctx+Req)` (**3/6 statistically significant**, $p \le 0.0097$).
+- **Lean vs. Over-Parameterized Head Ablation (`PROMISE-NFR`, $N_{\text{train}}=164$):** Over-parameterized `>1M`-param head (`70.45%` zero-leakage / `76.66%` 5-fold GroupKFold) vs. Lean `3,078`-param `SimGate-NFR` (**`79.55%`** zero-leakage / **`85.04%`** 5-fold GroupKFold).
 
-### B. 4-Class `PE/SE/A/US` & `MPNet` Semantic Benchmark
+### B. Task-Specific Benchmark (`MPNet` & `MiniLM`)
 Generated by [`src/run_all_6_datasets_simgate.py`](./src/run_all_6_datasets_simgate.py) in **292.88 s on offline CPU** and logged verbatim in [`results/all_6_datasets_simgate_results.json`](./results/all_6_datasets_simgate_results.json).
 
-| Dataset File | Total / Eval Rows | Task & CV Protocol | SVM (Iso / Naive) Acc (%) | Encoder (Iso / Naive) Acc (%) | **SimGate-NFR Acc (%)** | **Macro-$F_1$ (%)** | **McNemar $p$ (vs Enc Naive / Iso)** | **Learned `mean_gate`** |
+| Dataset | Total / Eval Rows | Task & CV Protocol | SVM (Iso / Naive) Acc (%) | Encoder (Iso / Naive) Acc (%) | **SimGate-NFR Acc (%)** | **Macro-$F_1$ (%)** | **McNemar $p$ (vs Enc Naive / Iso)** | **Learned `mean_gate`** |
 | :--- | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `nfr.csv` | 625 / 208 | 4-cls `PE/SE/A/US` (5-fold `GroupKFold`) | 75.96 / 67.31 | **87.50** / 82.21 | **86.54** | **86.62** | 0.1508 / 0.7893 | **0.0420** |
+| `PROMISE-NFR` | 625 / 208 | 4-cls `PE/SE/A/US` (5-fold `GroupKFold`) | 75.96 / 67.31 | **87.50** / 82.21 | **86.54** | **86.62** | 0.1508 / 0.7893 | **0.0420** |
 | `Promise_Exp.csv` | 969 / 308 | 4-cls `PE/SE/A/US` (5-fold `Stratified`) | 86.04 / 83.12 | **93.51** / 89.29 | **92.86** | **92.04** | **0.0371** / 0.7237 | **0.0464** |
 | `FNFC.csv` | 7,060 / 540 | 4-cls `PE/SE/A/US` (5-fold `Stratified`) | 84.26 / 79.63 | **85.00** / 84.26 | **84.81** | **82.06** | 0.7794 / 1.0000 | **0.0297** |
-| `DOSSPRE_multi_class.csv` | 1,316 / 1,316 | 11-cls Security (5-fold `Stratified`) | 74.24 / 72.04 | 68.09 / 68.54 | **74.70 (#1)** | **62.08 (#1)** | **<0.0001 / <0.0001** | **0.0475** |
+| `DOSSPRE` | 1,316 / 1,316 | 11-cls Security (5-fold `Stratified`) | 74.24 / 72.04 | 68.09 / 68.54 | **74.70 (#1)** | **62.08 (#1)** | **<0.0001 / <0.0001** | **0.0475** |
 | `NICE.csv` | 622 / 622 | Binary `IsQuality` (5-fold `GroupKFold`) | 74.12 / 72.51 | **80.55** / 79.10 | 75.72 | 73.02 | 0.0176 / <0.0001 | **0.0978** |
-| `Pure_Annotate_Dataset (2).csv` | 11,440 / 11,440 | Binary `NFR_boolean` (5-fold `Stratified`) | 89.84 / **90.47** | 84.59 / 85.59 | **85.38** | **78.44** | 0.2893 / **0.0001** | **0.4931** |
+| `Pure_Annotate` | 11,440 / 11,440 | Binary `NFR_boolean` (5-fold `Stratified`) | 89.84 / **90.47** | 84.59 / 85.59 | **85.38** | **78.44** | 0.2893 / **0.0001** | **0.4931** |
 
-*Backbones: `all-mpnet-base-v2` for ≤1,500-row corpora (`nfr.csv`, `Promise_Exp.csv`, `DOSSPRE`, `NICE`); `all-MiniLM-L6-v2` for larger corpora (`FNFC.csv`, `Pure_Annotate_Dataset (2).csv`).*
+### C. Side-by-Side SOTA Literature Comparison (2023–2026)
+
+| Baseline (Dataset / Protocol) | Technique (Published Acc / M-$F_1$ / W-$F_1$) | **SimGate-NFR (Matched Dataset)** | **SimGate Beats?** |
+| :--- | :--- | :---: | :--- |
+| Khan et al., 2023 (PROMISE) | XLNet TL (`91.49 / — / 91.49`; Rec `91.49`) | `91.83 / 91.58 / 91.85` (10-Fold†) | **Yes** (+0.34 pp 10-Fold; No GKF) |
+| Fazelnia et al., 2024 (PROMISE, 10-Fold) | RoBERTa-NLI (`— / 83.00 / —`) | `86.54 / 86.62 / 86.37` (GKF) | **Yes** (+3.62 pp GKF; +8.58 10-Fold) |
+| Rahman et al., 2024 (`PROMISE_exp`) | DReqANN/BiLSTM (`— / 83–89` $F_1$; Rec `74–89`) | **`92.86 / 92.04 / 92.86`** (`Promise_Exp`) | **Yes** (+3.04 to +9.04 pp $F_1$) |
+| Ayed & Alrammal, 2025 (PROMISE, Hold) | Fine-tuned BERT (`— / 72.00 / 86.00`) | `86.54 / 86.62 / 86.37` (GKF) | **Yes** (+14.62 pp M-$F_1$; +0.37 W-$F_1$) |
+| **Almohammady et al., 2026 — Base Paper** (Proj.-Lvl) | Re-Distill + FR (`86.00 / 80.00 / 85.00`; Avail `67`) | **`86.54 / 86.62 / 86.37`** (Avail **90.48**) | **Yes** (+0.54 Acc, +6.62 M-$F_1$, +23.48 Avail) |
+| **Almohammady et al., 2026 — Base Paper** (Sent. 10-Fold†) | Re-Distill + FR (`97.00 / 97.00 / 97.00`; Avail `95`) | `91.83 / 91.58 / 91.85` (Avail 90.48) | No (−5.17 Acc; 3.4× smaller gap) |
 
 ---
 
@@ -99,14 +93,17 @@ git clone https://github.com/umertanveer25/DualStream-NFR.git
 cd DualStream-NFR
 pip install -r requirements.txt
 
-# 1. Run full 6-dataset benchmark (~5 min on CPU, zero GPU)
+# 1. Run task-specific 6-dataset benchmark (~5 min on CPU, zero GPU)
 python src/run_all_6_datasets_simgate.py
 
-# 2. Run lean SimGate-NFR vs heavy DualStream v2 ablation (~43 s on CPU)
+# 2. Run strictly uniform 6-dataset protocol (22,031/22,032 rows, MiniLM)
+python src/run_all_6_datasets_unified.py
+
+# 3. Run lean SimGate-NFR vs over-parameterized head ablation (~43 s on CPU)
 python src/local_lean_similarity_gated.py
 python src/local_cpu_v2_benchmark.py
 
-# 3. Regenerate verified 300 DPI Figures 2-6
+# 4. Regenerate verified 600 DPI Figures
 python scripts/generate_figure_2_simgate.py
 python scripts/generate_figures_3_to_6_verified.py
 ```
@@ -119,19 +116,22 @@ python scripts/generate_figures_3_to_6_verified.py
 DualStream-NFR/
 ├── src/
 │   ├── run_all_6_datasets_simgate.py       # Verified 6-dataset (22,032-row) offline CPU benchmark
+│   ├── run_all_6_datasets_unified.py       # Strictly uniform 6-dataset (22,031-row) MiniLM protocol
 │   ├── local_lean_similarity_gated.py      # Lean SimGate-NFR (3,078 params) vs baselines
-│   ├── local_cpu_v2_benchmark.py           # Heavy >1M-param DualStream v2 ablation
-│   └── dual_stream_v2.py                   # Optional GPU LoRA + token cross-attention script
+│   ├── local_cpu_v2_benchmark.py           # Over-parameterized >1M-param head ablation
+│   └── dual_stream_v2.py                   # Optional GPU LoRA reference script
 ├── scripts/
-│   ├── generate_figure_2_simgate.py        # Generates verified Figure 2
-│   └── generate_figures_3_to_6_verified.py # Generates verified Figures 3-6 from JSON
-├── figures/                                # 300 DPI publication PNGs
+│   ├── generate_figure_1_simgate_draft.py  # Generates 600 DPI Figure 1 draft
+│   ├── generate_figure_2_simgate.py        # Generates 600 DPI Figure 2
+│   └── generate_figures_3_to_6_verified.py # Generates 600 DPI Figures 3-6 & 2x3 combined panel
+├── figures/                                # 600 DPI publication PNGs
 ├── results/
 │   ├── all_6_datasets_simgate_results.json # Full 6-dataset verified metrics & McNemar tests
-│   ├── local_lean_simgate_results.json     # Canonical PROMISE zero-leakage & 5-fold GroupKFold
-│   └── local_cpu_v2_benchmark.json         # Heavy v2 ablations & diagnostics
+│   ├── unified_all_6_datasets_results.json # Unified MiniLM 6-dataset protocol outputs
+│   ├── local_lean_simgate_results.json     # PROMISE-NFR zero-leakage & 5-fold GroupKFold
+│   └── local_cpu_v2_benchmark.json         # Over-parameterized head ablations & diagnostics
 ├── data/                                   # Canonical PROMISE splits
-├── notebooks/                              # Optional T4 GPU notebook
+├── notebooks/                              # Optional GPU notebook
 └── README.md
 ```
 
@@ -140,8 +140,8 @@ DualStream-NFR/
 ## Data Availability Statement
 
 All experiments evaluate publicly available requirements engineering corpora:
-1. **PROMISE (`nfr.csv`, `625` rows)** and **PROMISE-Extended (`Promise_Exp.csv`, `969` rows)**: Tera-PROMISE / Zenodo (`doi:10.5281/zenodo.268542`).
-2. **Industrial FNFC (`FNFC.csv`, `7,060` rows)**, **DOSSPRE (`1,316` rows)**, **NICE (`622` rows)**, and **PURE Annotated (`11,440` rows)**: public requirements engineering benchmark datasets.
+1. **`PROMISE-NFR` (`nfr.csv`, `625` rows)** and **`Promise_Exp.csv` (`969` rows)**: Tera-PROMISE / Zenodo (`doi:10.5281/zenodo.268542`).
+2. **Industrial `FNFC.csv` (`7,060` rows)**, **`DOSSPRE` (`1,316` rows)**, **`NICE.csv` (`622` rows)**, and **`Pure_Annotate` (`11,440` rows)**: public requirements engineering benchmark datasets.
 
 ---
 

@@ -1,18 +1,19 @@
 # -*- coding: utf-8 -*-
-"""Generate publication-ready Figure 2: SimGate-NFR Architecture (300 DPI)."""
+"""Generate publication-ready Figure 2: SimGate-NFR Architecture (600 DPI, no in-image title/caption)."""
 import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
-fig, ax = plt.subplots(figsize=(14.5, 6.2), dpi=300)
-ax.set_xlim(0, 14.5)
-ax.set_ylim(0, 6.2)
+fig, ax = plt.subplots(figsize=(14.5, 4.65), dpi=600)
+ax.set_xlim(0.10, 14.35)
+ax.set_ylim(0.70, 5.15)
 ax.axis("off")
 fig.patch.set_facecolor("white")
 
-def box(x, y, w, h, title, subtitle="", fc="#F4F7FB", ec="#2C3E50", lw=1.6, title_color="#1A252F", sub_color="#34495E", t_fs=10.5, s_fs=8.5, r=0.14):
+def box(x, y, w, h, title, subtitle="", fc="#F4F7FB", ec="#2C3E50", lw=1.6,
+        title_color="#1A252F", sub_color="#34495E", t_fs=10.5, s_fs=8.5, r=0.14):
     p = FancyBboxPatch((x, y), w, h, boxstyle=f"round,pad=0.04,rounding_size={r}",
                        facecolor=fc, edgecolor=ec, linewidth=lw, zorder=3)
     ax.add_patch(p)
@@ -25,7 +26,8 @@ def box(x, y, w, h, title, subtitle="", fc="#F4F7FB", ec="#2C3E50", lw=1.6, titl
         ax.text(x + w/2, y + h/2, title, ha="center", va="center", fontsize=t_fs,
                 fontweight="bold", color=title_color, zorder=4)
 
-def arrow(x1, y1, x2, y2, color="#2C3E50", lw=1.6, style="-|>", rad=0.0, label=None, lx=None, ly=None, lfs=8.2, ls="-"):
+def arrow(x1, y1, x2, y2, color="#2C3E50", lw=1.6, style="-|>", rad=0.0,
+          label=None, lx=None, ly=None, lfs=8.2, ls="-"):
     a = FancyArrowPatch((x1, y1), (x2, y2),
                         arrowstyle=f"{style},head_length=6.5,head_width=4.0",
                         connectionstyle=f"arc3,rad={rad}",
@@ -35,13 +37,7 @@ def arrow(x1, y1, x2, y2, color="#2C3E50", lw=1.6, style="-|>", rad=0.0, label=N
         ax.text(lx if lx is not None else (x1 + x2)/2,
                 ly if ly is not None else (y1 + y2)/2 + 0.16,
                 label, ha="center", va="center", fontsize=lfs, color=color,
-                fontweight="bold", bbox=dict(boxstyle="round,pad=0.16", fc="white", ec="none", alpha=0.9), zorder=5)
-
-# Title Banner
-ax.text(7.25, 5.80, "SimGate-NFR: Closed-by-Default Similarity-Gated Dual-Stream Architecture",
-        ha="center", va="center", fontsize=14.5, fontweight="bold", color="#0F172A")
-ax.text(7.25, 5.42, "3,078 Trainable Parameters  |  Zero GPU  |  Zero LLM  |  43 s Offline CPU Execution (all-mpnet-base-v2 Backbone)",
-        ha="center", va="center", fontsize=9.8, color="#475569")
+                fontweight="bold", bbox=dict(boxstyle="round,pad=0.16", fc="white", ec="none", alpha=0.92), zorder=5)
 
 # Background container for Trainable Head
 trainable_bg = FancyBboxPatch((6.10, 0.85), 8.00, 4.10,
@@ -117,18 +113,15 @@ box(11.42, 1.18, 2.48, 0.92, "Predicted NFR + Trace Score", "Zero-leak Acc: 79.5
 
 arrow(12.66, 2.51, 12.66, 2.14, "#B91C1C")
 
-# Bottom takeaway footnote
-ax.text(7.25, 0.42,
-        "Diagnostic property: Because b = -2.8011 keeps g ≈ 0.062 on weakly aligned FR traces (mean cos sim = 0.2233), "
-        "SimGate-NFR prevents Context Dilution\nand beats both Naive FR+NFR (+2.28% zero-leakage, +1.87% 5-fold) and Heavy >1M-param DualStream v2 (+9.10% zero-leakage, +8.38% 5-fold).",
-        ha="center", va="center", fontsize=8.3, color="#334155", style="italic")
+plt.tight_layout(pad=0.25)
 
-plt.tight_layout(pad=0.3)
-
-out_repo = "C:/Users/umert/.gemini/antigravity/scratch/DualStream-NFR/figures/Figure_2_SimGate_NFR_Architecture.png"
-out_art = "C:/Users/umert/.gemini/antigravity/brain/511ae778-3e5e-45a5-a8e3-e8f8b876420a/Figure_2_SimGate_NFR_Architecture.png"
-os.makedirs(os.path.dirname(out_repo), exist_ok=True)
-fig.savefig(out_repo, dpi=300, bbox_inches="tight", facecolor="white")
-fig.savefig(out_art, dpi=300, bbox_inches="tight", facecolor="white")
+outs = [
+    r"C:\Users\umert\.gemini\antigravity\scratch\DualStream-NFR\figures\Figure_2_SimGate_NFR_Architecture.png",
+    r"C:\Users\umert\.gemini\antigravity\brain\511ae778-3e5e-45a5-a8e3-e8f8b876420a\Figure_2_SimGate_NFR_Architecture.png",
+    r"C:\Users\umert\.gemini\antigravity\brain\511ae778-3e5e-45a5-a8e3-e8f8b876420a\scratch\dual_revised\Figures\Figure_2_SimGate_NFR_Architecture.png",
+]
+for p in outs:
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    fig.savefig(p, dpi=600, bbox_inches="tight", facecolor="white")
 plt.close(fig)
-print("Saved Figure 2 successfully!")
+print("Saved 600 DPI Figure 2 (no in-image title/caption) successfully!")
